@@ -47,6 +47,7 @@ class Rag:
 class Helper:
     def __init__(self):
         pass
+    @staticmethod
     def send_email(
     receiver_email,
     content,

@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from typing import *
 from common import Rag
-import json
+from llm_json import parse_json_reply
 
 
 class InformationState(TypedDict):
@@ -55,7 +55,7 @@ def ask_rag(state: InformationState):
     """
     model = create_model()
     res = model.invoke(user_prompt)
-    data = json.loads(res.content[0]["text"])
+    data = parse_json_reply(res.content)
     return {"content": data["content"], "raiseTicket": data["raiseTicket"]}
 
 
